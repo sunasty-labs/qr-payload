@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "qr-payload-parser",
+  "description": "Zero-dependency parser for Wi-Fi, vCard, RFC 6238 TOTP (otpauth://), mailto/MATMSG, SMS, and URL security inspection with WebCrypto TOTP generator.",
+  "excludeFolders": ["src", "test", "tests", "dist", "coverage", "node_modules", ".github", "skills"],
+  "excludeFiles": ["CHANGELOG.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SKILL.md"],
+  "rules": [
+    "Use named ESM imports from 'qr-payload-parser'; CommonJS require() is not supported.",
+    "Call parseQrPayload(rawText) and discriminate on result.kind ('wifi' | 'totp' | 'vcard' | 'email' | 'sms' | 'phone' | 'url' | 'text').",
+    "generateTotpCode(secret, nowMs?, period?, digits?) is async and requires WebCrypto SubtleCrypto (Node.js 18+ or modern browsers)."
+  ]
+}

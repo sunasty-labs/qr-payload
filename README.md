@@ -1,8 +1,14 @@
 # qr-payload-parser
 
+[![npm version](https://img.shields.io/npm/v/qr-payload-parser.svg)](https://www.npmjs.com/package/qr-payload-parser)
+[![CI](https://github.com/sunasty-labs/qr-payload/actions/workflows/ci.yml/badge.svg)](https://github.com/sunasty-labs/qr-payload/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)
+
 Zero-dependency JavaScript and TypeScript parser for structured QR code payloads (`WIFI:`, `otpauth://totp/`, `BEGIN:VCARD`, `mailto:`, `MATMSG:`, `smsto:`, `sms:`, `tel:`, and HTTP/HTTPS URLs with security inspection) paired with a Web Crypto `SubtleCrypto` RFC 6238 TOTP generator and RFC 4180 CSV/JSON serializers.
 
-Extracted from the core engine powering the [Sunasty QR Scanner](https://sunasty.com/qr-scan/) and [Sunasty QR Code Generator](https://sunasty.com/qr-code/).
+- **Documentation**: [Sunasty Labs Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-qr-payload/)
+- **Live Browser Tool**: [Sunasty QR Scanner](https://sunasty.com/qr-scan/) · [Sunasty QR Generator](https://sunasty.com/qr/)
 
 ## Features
 
@@ -91,7 +97,7 @@ const csv = serializeScanHistoryToCsv([
 
 - Client-side QR code scanner from image or webcam: [https://sunasty.com/qr-scan/](https://sunasty.com/qr-scan/)
 - Custom SVG and PNG QR code generator: [https://sunasty.com/qr-code/](https://sunasty.com/qr-code/)
-- Chrome/Chromium MV3 extension repository: [https://github.com/bsulyan/sunasty-qr-scanner](https://github.com/bsulyan/sunasty-qr-scanner)
+- Chrome/Chromium MV3 extension repository: [https://github.com/sunasty-labs/qr-scanner](https://github.com/sunasty-labs/qr-scanner)
 
 ## License
 
