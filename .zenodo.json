@@ -1,5 +1,5 @@
 {
-  "title": "sunasty-qr-payload: Structured QR Code Payload Parser and Web Crypto RFC 6238 TOTP Engine",
+  "title": "qr-payload-parser: Structured QR Code Payload Parser and Web Crypto RFC 6238 TOTP Engine",
   "description": "Zero-dependency parser for structured QR code payloads (Wi-Fi, vCard, mailto, SMS, tel, OTPAuth) with real-time RFC 6238 HMAC-SHA1 Web Crypto token generation and canvas preprocessing algorithms.",
   "creators": [
     {
@@ -20,7 +20,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://sunasty.com",
+      "identifier": "https://sunasty.com/qr-scan/",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

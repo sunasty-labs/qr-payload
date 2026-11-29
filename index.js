@@ -55,7 +55,7 @@ export function analyzeUrlSecurity(rawUrl) {
     const isRawIp =
       /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) ||
       hostname.startsWith('[') ||
-      /^[0-9a-f:]+$/i.test(hostname);
+      (hostname.includes(':') && /^[0-9a-f:]+$/i.test(hostname));
     const pathAndQuery =
       parsed.pathname === '/' && !parsed.search && !parsed.hash
         ? ''

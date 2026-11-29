@@ -18,5 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+      - name: Verify package.json and jsr.json version parity
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+            const jsr = JSON.parse(fs.readFileSync('jsr.json', 'utf8')).version;
+            if (pkg !== jsr) throw new Error('Version mismatch: package.json=' + pkg + ' jsr.json=' + jsr);
+          "
       - run: npm test
       - run: npm pack --dry-run

@@ -5,7 +5,7 @@
   "excludeFolders": ["src", "test", "tests", "dist", "coverage", "node_modules", ".github", "skills"],
   "excludeFiles": ["CHANGELOG.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SKILL.md"],
   "rules": [
-    "Use named ESM imports from 'qr-payload-parser'; CommonJS require() is not supported.",
+    "Use named ESM imports from 'qr-payload-parser' (npm) or '@sunasty/qr-payload' (JSR); CommonJS require() is not supported.",
     "Call parseQrPayload(rawText) and discriminate on result.kind ('wifi' | 'totp' | 'vcard' | 'email' | 'sms' | 'phone' | 'url' | 'text').",
     "generateTotpCode(secret, nowMs?, period?, digits?) is async and requires WebCrypto SubtleCrypto (Node.js 18+ or modern browsers)."
   ]

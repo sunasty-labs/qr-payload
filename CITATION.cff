@@ -3,11 +3,11 @@ message: "If you use this software, please cite it as below."
 authors:
   - family-names: "Sulyan"
     given-names: "Bastien"
-    affiliation: "Sunasty"
-title: "sunasty-qr-payload"
-version: 1.0.1
-date-released: 2026-10-24
-url: "https://sunasty.com"
+    affiliation: "Sunasty Labs"
+title: "qr-payload-parser"
+version: 1.0.2
+date-released: 2026-11-29
+url: "https://sunasty.com/qr-scan/"
 repository-code: "https://github.com/sunasty-labs/qr-payload"
 license: MIT
 keywords:
