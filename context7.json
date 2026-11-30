@@ -1,9 +1,26 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/sunasty-labs/qr-payload",
+  "public_key": "pk_U16dvabCnp1AOHnOlbmeM",
   "projectTitle": "qr-payload-parser",
   "description": "Zero-dependency parser for Wi-Fi, vCard, RFC 6238 TOTP (otpauth://), mailto/MATMSG, SMS, and URL security inspection with WebCrypto TOTP generator.",
-  "excludeFolders": ["src", "test", "tests", "dist", "coverage", "node_modules", ".github", "skills"],
-  "excludeFiles": ["CHANGELOG.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SKILL.md"],
+  "excludeFolders": [
+    "src",
+    "test",
+    "tests",
+    "dist",
+    "coverage",
+    "node_modules",
+    ".github",
+    "skills"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSE.md",
+    "SECURITY.md",
+    "SKILL.md"
+  ],
   "rules": [
     "Use named ESM imports from 'qr-payload-parser' (npm) or '@sunasty/qr-payload' (JSR); CommonJS require() is not supported.",
     "Call parseQrPayload(rawText) and discriminate on result.kind ('wifi' | 'totp' | 'vcard' | 'email' | 'sms' | 'phone' | 'url' | 'text').",
