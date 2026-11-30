@@ -144,7 +144,7 @@ export declare function applyHighContrastThreshold(
 export declare function normalizeAndBinarizeLowContrast(
   data: Uint8ClampedArray
 ): Uint8ClampedArray;
-/** Exports scan history records as RFC 4180 CSV with spreadsheet formula-injection neutralization. */
+/** Exports scan history records as an RFC 4180 CSV string. */
 export declare function serializeScanHistoryToCsv(results: ScanRecord[]): string;
 /** Exports scan history records as pretty-printed JSON. */
 export declare function serializeScanHistoryToJson(results: Array<Record<string, unknown>>): string;
