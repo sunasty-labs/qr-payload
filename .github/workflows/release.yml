@@ -30,7 +30,21 @@ jobs:
             }
           "
       - run: npm test
-      - run: npx --yes jsr publish
+      - name: Check if already published on JSR
+        id: check_jsr
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const jsr = JSON.parse(fs.readFileSync('jsr.json', 'utf8'));
+            const unscoped = jsr.name.split('/')[1];
+            const url = 'https://api.jsr.io/scopes/sunasty/packages/' + unscoped + '/versions/' + jsr.version;
+            fetch(url).then(r => {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=' + (r.status === 200 ? 'true' : 'false') + '\n');
+              console.log('JSR check', url, '-> HTTP', r.status);
+            }).catch(e => { console.error(e); process.exit(1); });
+          "
+      - if: steps.check_jsr.outputs.skip != 'true'
+        run: npx --yes jsr@0.14.3 publish
 
   publish-npm:
     runs-on: ubuntu-latest
@@ -53,4 +67,20 @@ jobs:
             }
           "
       - run: npm test
-      - run: npm publish --provenance --access public
+      - name: Check if already published on npm
+        id: check_npm
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const { execSync } = require('node:child_process');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            let exists = false;
+            try {
+              const v = execSync('npm view ' + JSON.stringify(pkg.name + '@' + pkg.version) + ' version', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+              exists = v === pkg.version;
+            } catch {}
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=' + (exists ? 'true' : 'false') + '\n');
+            console.log('npm check', pkg.name + '@' + pkg.version, '-> skip=' + exists);
+          "
+      - if: steps.check_npm.outputs.skip != 'true'
+        run: npm publish --provenance --access public
